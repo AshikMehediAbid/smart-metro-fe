@@ -1,0 +1,24 @@
+<nav class="navbar" aria-label="Primary navigation">
+  <a class="brand" routerLink="/home" aria-label="SmartMetro home">
+    <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span>Smart<span>Metro</span></span>
+  </a>
+
+  <div class="navbar-actions">
+    @if (!isLogin()) {
+      <button class="btn btn-login" type="button" (click)="onLoginClick()">Sign in</button>
+      <button class="btn btn-register" type="button" (click)="onRegisterClick()">Create account</button>
+    } @else {
+      <div class="profile-block">
+        <button class="profile-link" type="button" (click)="onProfileClick()">
+          <span class="avatar">{{ userName().charAt(0).toUpperCase() }}</span>
+          <span class="profile-name">{{ userName() }}</span>
+        </button>
+        @if (balance() !== null) {
+          <span class="wallet-balance">Wallet Balance ৳{{ balance() | number: '1.2-2' }}</span>
+        }
+      </div>
+      <button class="btn btn-login" type="button" (click)="onLogoutClick()">Sign out</button>
+    }
+  </div>
+</nav>

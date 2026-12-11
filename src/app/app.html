@@ -1,0 +1,43 @@
+<app-navbar />
+
+<div class="app-layout" [class.logged-out]="!isLoggedIn()">
+  @if (isLoggedIn()) {
+    <aside class="sidebar" [class.collapsed]="!sidebarOpened()">
+      <div class="sidebar-header">
+        <h2 *ngIf="sidebarOpened()"></h2>
+        <button class="menu-toggle" type="button" (click)="toggleSidebar()">
+          {{ sidebarOpened() ? '☰' : 'Menu' }}
+        </button>
+      </div>
+      <nav *ngIf="sidebarOpened()">
+        <a routerLink="/home" routerLinkActive="active">Home</a>
+        <!-- <a routerLink="/user-profile" routerLinkActive="active">Profile</a> -->
+        <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/journeys" routerLinkActive="active">My Journeys</a>
+        <a routerLink="/distance&fare" routerLinkActive="active">Check Fare</a>
+        @if (isAdmin()) {
+          <a routerLink="/stations" routerLinkActive="active">Station Management</a>
+
+          <a routerLink="/settings" routerLinkActive="active">Settings</a>
+
+          <a routerLink="/select-scanner" routerLinkActive="active">Select Scanner</a>
+        }
+        
+        <a routerLink="/ticket-purchase" routerLinkActive="active">Buy Ticket</a>
+        
+        <a routerLink="/tickets" routerLinkActive="active">My QR Tickets</a>
+        <a routerLink="/rapid-pass" routerLinkActive="active">My Rapid Pass QR</a>
+        
+
+      </nav>
+    </aside>
+  }
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<app-login />
+<app-register />
+<app-toast />

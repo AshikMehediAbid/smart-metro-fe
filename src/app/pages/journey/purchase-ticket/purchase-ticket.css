@@ -1,0 +1,896 @@
+/* ================================
+   Purchase Ticket Page
+================================ */
+
+.purchase-page {
+  min-height: calc(100vh - var(--navbar-height) - 3rem);
+  background: linear-gradient(135deg, #f4f7ff 0%, #eefaf6 100%);
+  padding: clamp(22px, 4vw, 52px) 18px 56px;
+}
+
+.ticket-card {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #dfeaf0;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(15, 52, 79, 0.08);
+}
+
+.ticket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 28px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0c6774, #0a8b8e);
+}
+
+.ticket-header h4 {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.ticket-header p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+.ticket-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 1.4rem;
+}
+
+.ticket-body {
+  padding: 28px;
+}
+
+.form-label {
+  margin-bottom: 8px;
+  color: #17324d;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.required {
+  color: #dc3545;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: #6b7d8b;
+  font-size: 1rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.station-select {
+  min-height: 48px;
+  padding-left: 42px;
+  color: #17324d;
+  border: 1px solid #d8e4ea;
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.station-select:hover {
+  border-color: #b9c9d3;
+}
+
+.station-select:focus {
+  border-color: #0a7f8c;
+  box-shadow: 0 0 0 4px rgba(10, 127, 140, 0.08);
+}
+
+.station-select:disabled {
+  background: #f5f7f9;
+  color: #9ca7b4;
+  cursor: not-allowed;
+}
+
+.form-help {
+  margin-top: 7px;
+  color: #6b7d8b;
+  font-size: 0.8rem;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #edf2f5;
+}
+
+.btn-search,
+.btn-clear,
+.btn-payment-option,
+.btn-buy-ticket {
+  min-height: 46px;
+  border-radius: 10px;
+  border: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-search,
+.btn-buy-ticket {
+  color: #fff;
+  background: linear-gradient(135deg, #0a7f8c, #0e5d6d);
+  box-shadow: 0 14px 24px rgba(8, 127, 140, 0.18);
+}
+
+.btn-search:hover:not(:disabled),
+.btn-buy-ticket:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-search:disabled,
+.btn-buy-ticket:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-clear {
+  color: #17324d;
+  background: #f6fafb;
+  border: 1px solid #dfeaf0;
+}
+
+.result-section {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid #e9edf1;
+}
+
+.result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.result-heading h5 {
+  color: #17324d;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.result-heading p {
+  color: #6b7d8b;
+  font-size: 0.82rem;
+}
+
+.result-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  color: #0c6774;
+  background: #eaf9fa;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.fare-summary {
+  margin-top: 1.2rem;
+}
+
+.journey-card {
+  padding: 1.2rem;
+  border: 1px solid #edf2f5;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.station-point {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.station-code {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #edf6f7;
+  color: #0a7f8c;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.station-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.station-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6b7d8b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.station-info strong {
+  font-size: 1rem;
+  color: #17324d;
+}
+
+.journey-connector {
+  height: 24px;
+  margin-left: 25px;
+  border-left: 2px dashed #cfe0e9;
+}
+
+.fare-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.fare-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem;
+  border: 1px solid #edf2f5;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.fare-info-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #f2f7f8;
+  color: #0c6774;
+}
+
+.fare-info span {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.72rem;
+  color: #6b7d8b;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fare-info strong {
+  font-size: 1rem;
+  color: #17324d;
+}
+
+.fare-price {
+  border-color: #d8efd9;
+  background: #f1faf4;
+}
+
+.fare-price .fare-info-icon {
+  background: #def0e1;
+  color: #1d7d4a;
+}
+
+.fare-price strong {
+  color: #1d7d4a;
+  font-size: 1.15rem;
+}
+
+.payment-selection {
+  margin-top: 24px;
+}
+
+.btn-payment-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1rem;
+  background: #f7fafb;
+  border: 1px solid #dfeaf0;
+  color: #17324d;
+  font-weight: 700;
+}
+
+.payment-options {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.payment-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px;
+  border: 1px solid #dfeaf0;
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+  color: #17324d;
+  cursor: pointer;
+}
+
+.payment-option.selected {
+  border-color: #0a7f8c;
+  box-shadow: 0 0 0 3px rgba(10, 127, 140, 0.07);
+}
+
+.payment-option-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.balance-icon {
+  background: #eaf9fa;
+  color: #0a7f8c;
+}
+
+.online-icon {
+  background: #eef5ff;
+  color: #2959d6;
+}
+
+.payment-option-content {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+}
+
+.payment-option-content strong {
+  font-size: 0.96rem;
+}
+
+.payment-option-content span {
+  color: #6b7d8b;
+  font-size: 0.8rem;
+}
+
+.payment-radio {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid #d0dfe7;
+}
+
+.payment-option.selected .payment-radio {
+  border-color: #0a7f8c;
+  background: #0a7f8c;
+}
+
+.payment-option.selected .payment-radio span {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.buy-ticket-wrapper {
+  margin-top: 18px;
+}
+
+.btn-buy-ticket {
+  width: 100%;
+  padding: 0.95rem 1rem;
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 18px 8px 0;
+}
+
+.empty-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf9f8;
+  color: #0a7f8c;
+  font-size: 1.2rem;
+}
+
+.empty-state h6 {
+  margin: 0;
+  color: #17324d;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #6b7d8b;
+  max-width: 420px;
+}
+
+@media (max-width: 575.98px) {
+  .purchase-page {
+    padding: 18px 12px 34px;
+  }
+
+  .ticket-header {
+    padding: 18px 20px;
+  }
+
+  .ticket-body {
+    padding: 18px 14px 20px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .btn-search,
+  .btn-clear,
+  .btn-buy-ticket {
+    width: 100%;
+  }
+
+  .result-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .fare-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.station-name i {
+  color: #0d6efd;
+  font-size: 0.85rem;
+}
+
+
+/* ================================
+   Distance & Fare
+================================ */
+
+.distance-value {
+  color: #495057;
+  font-weight: 500;
+}
+
+.fare-value {
+  color: #198754;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* ================================
+   Payment Selection
+================================ */
+
+.payment-selection {
+  margin-top: 22px;
+}
+
+/* ================================
+   Payment Option Toggle
+================================ */
+
+.btn-payment-option {
+  width: 100%;
+
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 16px;
+
+  color: #5a89b8;
+  background: #ffffff;
+
+  border: 1px solid #d8dde4;
+  border-radius: 10px;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  text-align: left;
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-payment-option:hover {
+  border-color: #0d6efd;
+  background: #e2ecf8;
+}
+
+.btn-payment-option:focus {
+  border-color: #0d6efd;
+
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+
+/* ================================
+   Payment Options
+================================ */
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-top: 10px;
+}
+
+
+/* ================================
+   Payment Option Card
+================================ */
+
+.payment-option {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 13px 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe4ea;
+  border-radius: 10px;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.payment-option:hover {
+  background: #f8fbff;
+  border-color: #9dbff2;
+}
+
+.payment-option.selected {
+  background: #f3f8ff;
+  border-color: #0d6efd;
+
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.08);
+}
+
+
+/* ================================
+   Payment Icons
+================================ */
+
+.payment-option-icon {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  font-size: 1.1rem;
+}
+
+.balance-icon {
+  color: #198754;
+  background: #eaf7f0;
+}
+
+.online-icon {
+  color: #0d6efd;
+  background: #eaf3ff;
+}
+
+
+/* ================================
+   Payment Text
+================================ */
+
+.payment-option-content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.payment-option-content strong {
+  color: #263238;
+
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+
+.payment-option-content span {
+  color: #7a8492;
+
+  font-size: 0.75rem;
+}
+
+
+/* ================================
+   Radio
+================================ */
+
+.payment-radio {
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #c5ccd5;
+  border-radius: 50%;
+}
+
+.payment-radio span {
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: transparent;
+}
+
+.payment-option.selected .payment-radio {
+  border-color: #0d6efd;
+}
+
+.payment-option.selected .payment-radio span {
+  background: #0d6efd;
+}
+
+
+
+/* ================================
+   Buy Ticket
+================================ */
+
+.buy-ticket-wrapper {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 14px;
+}
+
+.btn-buy-ticket {
+  min-height: 46px;
+
+  padding: 0 24px;
+
+  color: #ffffff;
+
+  background: #198754;
+  border: 1px solid #198754;
+
+  border-radius: 9px;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn-buy-ticket:hover:not(:disabled) {
+  color: #ffffff;
+
+  background: #157347;
+  border-color: #157347;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 5px 14px rgba(25, 135, 84, 0.25);
+}
+
+.btn-buy-ticket:disabled {
+  cursor: not-allowed;
+
+  background: #adb5bd;
+  border-color: #adb5bd;
+
+  opacity: 0.65;
+}
+
+
+/* ================================
+   Empty State
+================================ */
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 18px 20px;
+
+  color: #495057;
+  background: #f0f7ff;
+
+  border: 1px solid #d6eaff;
+  border-radius: 10px;
+}
+
+.empty-icon {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #0d6efd;
+  background: #ffffff;
+
+  border-radius: 50%;
+
+  font-size: 1rem;
+}
+
+.empty-state h6 {
+  margin-bottom: 3px;
+
+  color: #343a40;
+  font-weight: 700;
+}
+
+.empty-state p {
+  color: #6c757d;
+  font-size: 0.83rem;
+}
+
+
+/* ================================
+   Responsive
+================================ */
+
+@media (max-width: 767.98px) {
+
+  .ticket-body {
+    padding: 20px;
+  }
+
+  .ticket-header {
+    padding: 20px;
+  }
+
+  .ticket-header h4 {
+    font-size: 1.1rem;
+  }
+
+  .ticket-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .btn-search,
+  .btn-clear {
+    width: 100%;
+  }
+
+  .result-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .result-badge {
+    flex-shrink: 0;
+  }
+
+  .buy-ticket-wrapper {
+    justify-content: stretch;
+  }
+
+  .btn-buy-ticket {
+    width: 100%;
+  }
+
+  .fare-table-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .fare-table {
+    min-width: 620px;
+  }
+
+  .fare-table th,
+  .fare-table td {
+    padding: 12px 10px;
+  }
+
+  /* Keep Distance visible */
+  .fare-table th:nth-child(3),
+  .fare-table td:nth-child(3) {
+    min-width: 105px;
+    white-space: nowrap;
+  }
+
+  /* Keep Fare visible */
+  .fare-table th:nth-child(4),
+  .fare-table td:nth-child(4) {
+    min-width: 90px;
+    white-space: nowrap;
+  }
+
+  .distance-value,
+  .fare-value {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 400px) {
+
+  .ticket-body {
+    padding: 16px;
+  }
+
+  .ticket-header {
+    padding: 18px 16px;
+  }
+
+  .result-heading {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,297 @@
+.profile-page {
+  min-height: calc(100vh - var(--navbar-height) - 3rem);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(28px, 4vw, 52px) 18px 56px;
+  background: linear-gradient(135deg, #f4f7ff 0%, #eefaf6 100%);
+  color: #17324d;
+}
+
+.profile-card {
+  width: min(100%, 760px);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #dfeaf0;
+  border-radius: 22px;
+  padding: clamp(22px, 3vw, 34px);
+  box-shadow: 0 20px 45px rgba(22, 38, 57, 0.09);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #edf2f5;
+}
+
+.avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0b7f8b, #1aa6b1);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 800;
+  box-shadow: 0 12px 26px rgba(8, 127, 140, 0.22);
+}
+
+.profile-header h2 {
+  margin: 0 0 6px;
+  color: #17324d;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+}
+
+.profile-header p {
+  margin: 0;
+  color: #6b7d8b;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.profile-details {
+  margin-top: 24px;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #edf2f5;
+  gap: 20px;
+}
+
+.detail-label {
+  color: #6b7d8b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.detail-value {
+  color: #17324d;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.role-badge {
+  background: #e0f4f1;
+  color: #087f8c;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+.profile-actions {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.edit-btn,
+.update-password-btn,
+.btn-outline {
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.edit-btn,
+.update-password-btn {
+  background: linear-gradient(135deg, #0a7f8c, #0e5d6d);
+  color: #fff;
+  padding: 12px 20px;
+  box-shadow: 0 12px 22px rgba(8, 127, 140, 0.2);
+}
+
+.edit-btn:hover,
+.update-password-btn:hover,
+.btn-outline:hover {
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: #edf9f8;
+  color: #0d5f6b;
+  padding: 11px 16px;
+}
+
+.loading {
+  padding: 42px 0 18px;
+  text-align: center;
+  color: #6b7d8b;
+  font-weight: 600;
+}
+
+.keycloak-note {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: #6b7d8b;
+}
+
+.keycloak-actions {
+  align-items: center;
+}
+
+.change-password-section {
+  margin-top: 28px;
+  padding: 24px;
+  background: linear-gradient(180deg, #f9fbfc, #f6fbfa);
+  border: 1px solid #e4edf0;
+  border-radius: 16px;
+}
+
+.change-password-header {
+  margin-bottom: 20px;
+}
+
+.change-password-header h3 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  color: #17324d;
+}
+
+.change-password-header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7d8b;
+}
+
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #495d6b;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.form-control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #d7e3e8;
+  border-radius: 10px;
+  background: #fff;
+  color: #17324d;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #0b7f8b;
+  box-shadow: 0 0 0 3px rgba(11, 127, 139, 0.1);
+}
+
+.form-control::placeholder {
+  color: #9aa9b3;
+}
+
+.password-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .profile-page {
+    padding: 22px 12px 34px;
+  }
+
+  .profile-card {
+    padding: 20px;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .detail-value {
+    text-align: left;
+  }
+
+  .profile-actions {
+    justify-content: stretch;
+  }
+
+  .edit-btn {
+    width: 100%;
+  }
+
+  .form-group {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.keycloak-actions {
+  align-items: flex-start;
+}
+
+.keycloak-note {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.btn-outline {
+  border: 1px solid #1976d2;
+  background: transparent;
+  color: #1976d2;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-outline:hover {
+  background: #1976d2;
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .change-password-section {
+    padding: 18px;
+  }
+
+  .password-actions {
+    justify-content: stretch;
+  }
+
+  .update-password-btn {
+    width: 100%;
+  }
+}
